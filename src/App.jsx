@@ -187,7 +187,7 @@ export default function App() {
       const ans = answers[q.id]
       return ans === "non" || ans === "partiellement"
     }).sort((a, b) => a.priority - b.priority)
-    return failed.slice(0, 3)
+    return failed
   }, [answers, allAnswered])
 
   const setAnswer = (qId, value) => {
@@ -217,7 +217,7 @@ export default function App() {
             <span className="highlight">Mais ta page convainc-elle ?</span>
           </h1>
           <p className="hero-subtitle">
-            10 questions. 2 minutes. Un score sur 100 — et les 3 points à corriger en priorité.
+            10 questions. 2 minutes. Un score sur 100 — et tous les points à corriger en priorité.
           </p>
         </div>
 
@@ -316,7 +316,9 @@ export default function App() {
             {quickWins.length > 0 && (
               <div className="quickwins-section">
                 <h3 className="quickwins-title">
-                  Les 3 points à corriger en priorité
+                  {quickWins.length === 1
+                    ? "1 point à corriger en priorité"
+                    : `Les ${quickWins.length} points à corriger en priorité`}
                 </h3>
                 <div className="quickwins-list">
                   {quickWins.map((q, i) => {
